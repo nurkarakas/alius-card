@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel</title>
+    <link rel="stylesheet" href="assets/css/animate.min.css">
+    <link rel="stylesheet" href="assets/css/bootstrap-grid.min.css">
+    <link rel="stylesheet" href="assets/css/font.css">
+    <link rel="stylesheet" href="assets/css/formalize.css">
+    <link rel="stylesheet" href="assets/css/normalize.css">
+    <link rel="stylesheet" href="assets/css/lity.min.css">
+    <link rel="stylesheet" href="assets/css/swiper-bundle.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/font.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+        integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="assets/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+
+<body>
+    <div class="panel">
+        <div class="top">
+            <div class="user">
+                <div class="icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="62px"
+                        height="82px">
+                        <image x="0px" y="0px" width="62px" height="82px"
+                            xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAD4AAABSCAQAAACm/q/uAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAAmJLR0QA/4ePzL8AAAAHdElNRQfnBg0UJDRxzLJYAAAFMUlEQVRo3u2aW2wVVRSG/5neyaGltlQKBSmFWhqUVqLBSzC2IUGJCTFFqaISlRAfjCS81Et80AcTAj4YJWqMNzSxSmwiRo0Kthq5xBgrEWgBKa0NtFJKK5We3vh9qKd27dkzZ+8557yx9tM6s9b/zZ7umX1ZdQhLS8PNqMFNKEcxInAwhF6cQCv24xDGLLVo0xZzJ3voZ318nZU2euah87mb44xnV9jEJcmFO9zKf+KCYxblC0xLFjyPe43BMWthUTLgc3nEGk2Sp1iWKHw223zlx9jPCxz1vd7NkkTgWTyohe7lE7ye6QTBNJbxYX7KEU3kMc4MD3/NIzfBN7lAG1vMHRzzxH8cFl7jkergysCbvYFHPTnrw8DTeVyROcyCuMMzwm88f/mIPXyTItLKPIPXEszhD0rmNnu47PdFlhqhQbCIZ0XuWWbYwW9V7n6zMRoE71Oy77WDv6q8Mq4VHPxJ5H9kBz+aQL+9fe+hYw6/RqSOGw616S2Tg0KjXBflaif5SuEdxqDtigOjaBH+Ul2QHr5QeL9ZowGgVXil5vB84XWFgsusWebwTOFFQ8FHhTfTHC4Ts0PBM4R3yRw+ILySUPAFwtMOWT38jPCqQ8GrhNehjdG+pQXiHR0NXhJoWwYvCo0K8/f8AtqneRlYb93vNWJ89wm9OI8d+FZ4W+FYwrcJ73voN0Y+j+12ZV56xOqhr1Wy19lNLA7bRXpfvJWomBm6RO55ZtrBwceUu/+ZMwynlO+UzAa/2CCRE4pIs8HsNsOzu+kJs4YDV1O1Ni4PRC/hL56ch/zjg/vxhkdqjDs5RxubzxcZ9cR/FqQfDM/W9ISMspEbOH8qai7r+L52F3uS+eHhYBFP0c+G2cXOgK3zOS4KVo8/ekt4jGGsS/9JtYODBZ5dSHw7yHnxlU3goMsGDhuDx/my3zYhDBwEF3EPrxigv+YyU01zOAhWchcv+GL/5rtcYaPnWJ/DZeE21KIKS1GECIDLOI92/IpmtGDYTsoenkRzE5e4Cr8KN7f0kHlpyEMu8uBgAEMYtD7sDgHPxC24C9UoR7nYDo3jNNpwBPtwyGpnZ/g1yuA67uFQ3I9rlF/wAWYn7/NayJfYZzWnDXInixOH53K7QX91NsxdLEwEXs9zocAx6+fmoHMsf3A+mxICx2yfz4IzYFZbiUZlhy1tFH+gD0MgIihEKXICYnvxIPabj/b7NYvgSevle9zIMqWG4vA6buBb7PbJmtCf5OnQWzihlfica+Msj1yuZqPPeqfBBP6oNrWJNxqvUBbzQ63GtnjwNZped/BuY3CsrdIuuOuD4GXKoSVJ7glx+AmCOXzboxVllR88S7M5ei4UONae9DzHk9P3rNNDt3vQjyeEBsE6T+nrHR18madS+nTCaBDc6OnSHSrc4Y9KyCtJQYPgs4ry7/9V5Kbg9ygBB802PEbN4VeK+iYJPyQuXrYo55i02ewX+scnp5vJi3cmdYzr2haFUPc//ANxocvv6CqB5ipVmy9j8IiyXEjOKFfbBsEY55xJeL34eZA5KYGnK3PeU5MHv7Vijv3Edq9paOPYLfzayfm8Q9xRTUr6DYLLBWeAaQ7noXva/QxjllLkSKb14NppXpWLCnH5QArRQLPwKlyl3BauhmZqUr3CVQp4bSmFS/WFrlLA+zOlcFnoy3cRET8MpRQu1XNdZIkfBlIKl6W9LFfU0MbQmVL4X6K4dwZcxEtTL/6OlH1gYu2ZKdYIq0FwBZsZZSefN/tfroSaw608zREe4CriXwYtN5ma9NkVAAAAAElFTkSuQmCC" />
+                    </svg>
+                </div>
+                <div class="title">
+                    Sadık Sunay
+                </div>
+                <div class="desc">
+                    Alius Bilgi Teknolojileri <br> Kurucu Ortağı
+                </div>
+            </div>
+            <ul class="top-flag">
+                <li><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32px"
+                        height="21px">
+                        <image x="0px" y="0px" width="32px" height="21px"
+                            xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAVCAMAAAAQExzYAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABX1BMVEX/S1X/S1X/S1X/S1X/S1X/S1X/S1X/S1X/TFb/SFP/QUv/QUz/SVP/Tlj/RlD/LTn/ND//S1b/TVf/N0L/MDz/T1n/Okb8gYj3ys30///1+Pj3y877k5n/Qkz/PEf/OkX4v8Ly///z///4wMP7h477ipH6par8iI7/R1H/SFL/MT34wcT0/v78dXz/Ii7/Kzf/VF7/RVD/Q03/MDv9d377lJr/GSb/R1L+VV//QEv/SlT5s7f27e3/O0b/Tlf5sLT7hYz9c3v/P0r/OEP4yMr3z9H+SlT5rLD+Ymr/Mj733N7/RE7/RU/7kJb09/f24OL9bnb/Kjb7mJ30/f3+aHD/JjP8g4r/UFr+YGj/Pkj19/f30tT/Mj3/KTT/PUj/Pkn/Q07/Ljr9anPx///329z9Ymv9bHT8hIr9Ymr20tT17u721Nb5tbn9b3f9cHj7lZv6pKn7iI7/NUD/Mz////+BToKuAAAAB3RSTlPR8O7v4vLlCDZCZgAAAAFiS0dEdN9tqG0AAAAHdElNRQfnBg4ALRcL89whAAABDklEQVQoz2NgYGTCA5hZGNgJAAZW/PKsMAUcnFzcPBw4FfDy8QsICgmLcAphVyAqJiAuISklLcMjy4FNgZCcvIKikrKKqpo6pwY2BZpa2oo6unr6WiIGBoZGHJgKjE2UlEzNQE7UMLdg17cURVNgxW+taGNlC9JpJ6dp7+DohKaA09lF0dUWbLmRm7uikocwmgIeT2VFL0tvENfHytfPP8AW3Q2BQYrBIaG8QK6QkWxYeIQmuoJIqyjF6JhYPp5IWw6huPgEIXQFvIlJkskpqbZyaem8GjxYwoGDQz8jU1EpKzsnN8EKa1BzCInY5uUXFHoX4YgLoOsMi/n5izQx5BHRjTs9sBMADGyseAEbANyFMC/sxbH7AAAAAElFTkSuQmCC" />
+                    </svg></li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32px"
+                        height="21px">
+                        <image x="0px" y="0px" width="32px" height="21px"
+                            xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAVCAMAAAAQExzYAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAAYFBMVEX19fX19fX19fX19fX19fX19fX+/fn6+vj6+vheY6leY6ksM5FBR5s+R5wpRqTCSmvCSmv/TEr/S1X/S1X19fX+/fn6+vheY6ksM5FBR5s+R5wpRqTCSmv/TEr/S1X///+C3ziPAAAAFHRSTlPR8O7v4vLy8f7x/vLy8vLx/vLy5XyDxTUAAAABYktHRB8FDRC9AAAAB3RJTUUH5wYOAC013pOdxQAAAFZJREFUKM+tylsCgBAABdHbAykRih6y/2W2g9uP8zsDdD0xjNh/QPAuGgzyoCRUmoikoPNMZI3lpBaYizINhvWmVtiHsnBlI4qDfymPUKnQYKg/EAMVPyK1N9ftSS1ZAAAAAElFTkSuQmCC" />
+                    </svg>
+                </li>
+                <li>
+                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32px"
+                        height="21px">
+                        <image x="0px" y="0px" width="32px" height="21px"
+                            xlink:href="data:img/png;base64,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" />
+                    </svg>
+                </li>
+            </ul>
+        </div>
+        <div class="container">
+            <div class="panel-item">
+                <div class="panel-title p10">
+                    <span>KİŞİSEL BİLGİLER</span>
+                </div>
+                <div class="row">
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-user-add"></i>
+                            </div>
+                            <div class="title">
+                                REHBERE <br>
+                                EKLE
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-mobile-notch"></i>
+                            </div>
+                            <div class="title">
+                                CEP <br>
+                                TELEFONU
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-phone-office"></i>
+                            </div>
+                            <div class="title">
+                                OFİS <br>
+                                TELEFONU
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="bi bi-whatsapp"></i>
+                            </div>
+                            <div class="title">
+                                WHATSAPP <br> TIKLA-KONUŞ
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-at"></i>
+                            </div>
+                            <div class="title">
+                                E-POSTA <br> GÖNDER
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box" data-popup-open="popup-1">
+                            <div class="icon">
+                                <i class="fi-rr-info"></i>
+                            </div>
+                            <div class="title">
+                                KİŞİSEL <br>
+                                BİLGİLER
+                            </div>
+                        </div>
+                        <div class="popup" data-popup="popup-1">
+                            <div class="popup-inner">
+                                <div class="pop-up-top">
+                                    <div class="title">
+                                        Hakkımda
+                                    </div>
+                                    <div class="desc">
+
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                        incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices
+                                        gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis. <br><br>
+
+                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                                        incididunt ut labore et dolore magna aliqua. Quis ipsum suspendisse ultrices
+                                        gravida. Risus commodo viverra maecenas accumsan lacus vel facilisis.
+                                    </div>
+                                    <a class="popup-close" data-popup-close="popup-1" href="#">Tamam</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-marker"></i>
+                            </div>
+                            <div class="title">
+                                KONUM <br> BİLGİLERİ
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-link"></i>
+                            </div>
+                            <div class="title">
+                                WEB SİTE <br>ADRESİ
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-play-circle"></i>
+                            </div>
+                            <div class="title">
+                                TANITIM <br>VİDEOSU
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box"data-popup-open="popup-2">
+                            <div class="icon">
+                                <i class="fi-rr-barcode"></i>
+                            </div>
+                            <div class="title">
+                                QR KODU
+                            </div>
+                        </div>
+                        <div class="popup" data-popup="popup-2">
+                            <div class="popup-inner">
+                                <div class="pop-up-top">
+                                    <div class="title">
+                                        QR Code
+                                    </div>
+                                    <div class="desc">
+                                        <img src="assets/images/qr-code.png" alt="">
+                                    </div>
+                                    <a class="popup-close" data-popup-close="popup-2" href="#">Kapat</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-item">
+                <div class="panel-title p10">
+                    <span>KURUMSAL BİLGİLER</span>
+                </div>
+                <div class="row ">
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-file-invoice-dollar"></i>
+                            </div>
+                            <div class="title">
+                                FATURA <br>
+                                BİLGİLERİ
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-file-image"></i>
+                            </div>
+                            <div class="title">
+                                ÜRÜN <br>
+                                KATALOĞU
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-file-invoice"></i>
+                            </div>
+                            <div class="title">
+                                TANITIM <br>
+                                KATALOĞU
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="bi bi-whatsapp"></i>
+                            </div>
+                            <div class="title">
+                                WHATSAPP <br>
+                                BUSINESS
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <i class="fi-rr-envelope-plus"></i>
+                            </div>
+                            <div class="title">
+                                KURUMSAL <br>
+                                E-POSTA
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="50px" height="74px">
+                                    <image x="0px" y="0px" width="50px" height="74px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAABKCAMAAADOkPcvAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAC0FBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///81+f5tAAAA7nRSTlMAPJq7qmwPAQmc5/T59+7erRGd9vrPR4D41VIa5EEFi8QumQwTQks/BgfA21EthuhpEg4UoOn9qzTFgwsjia4XBNP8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" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                GARANTİ <br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="30px" height="73px">
+                                    <image x="0px" y="0px" width="30px" height="73px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAABJCAMAAAAdZWbfAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACJVBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///97jGmDAAAAtXRSTlMAAhcgGgXW7Da14Q3+PRlKAd/7GFL9gkW/581jPKBaLaT5oztnywzAD0c1s/qQMHAJCK8OslHtlU1AHtlEFd3cubgGt1TJSAqBHaVoKPELIYUqfCQ5EPZg4rFL3nf4jBZ18O5yG5b8Q1gstms+YtuaHHPv9XkDEY3HH6jpNzrFzj9WJ64p0AQjlOvIh2qJWdR0ZBLaB4oup06RfmWqtCaeUK1T8l9M5H2EIuDBnc8TNHZCaZ9srT9LsgAAAAFiS0dEAIgFHUgAAAAHdElNRQfnBg0XLQH0+3NrAAACtUlEQVRIx7XVaV8SQRgA8CGgNLCEIhUtBRTJSDMVMxINUawgrcwOU0MNM7stK8vCMsy0w7T7oPu+6/l+ze4MsOzO+K7nBb+Z+c/szvEMi5AkVAvUGi3ihWYhACxK43E6CLGYM16nFxky2LyEKCxlc6ZBVOMyzruXmwRewZ16VnaOORf9h8hbmYxVSs4vsNCFmaxZrPE2ui2FnOcXEbZzuJgw0xyr0/hcssYJaymXlq3DLeXrS+NYUQBQWeWgnAeu6qoN2VBDdaMbDDbJuzeRs6Fc64G62pSpOeolvBnAJpu5tyHBPgCzYmEVhjg3AlQr191E2Y8bmhnb0kh4C27YyuBthAO4IbhdyS2E84WWVsaeB0XeIWZnhpJ37hJ+1WJTsI1zYrtJW/sezoHupTm0T72/g8EHKENnV/fBkILt8eEAPb19h8LydOg3JRw6Dg8ckafKIEii6KgilY6FpR0qA3JvOy718ImTMveeOi3tMHTmrKzD8DmLtMP5C/I3qEekfvGS3EdHL0s8KPfiK5ExQ9JDV2UMcG1c3FcS16NyBmfXxI3ELgwqGGASDdyMbzGD8ZFEp6j3MRmhaVLs5zC6JRZv8zh6RyhO41uiZjEaI1P3w10ml3fi4gxmj4rFSPg0+IQr6KMNHsL3SM2MiyUCz84J1cxeutj7hCfx5bGLF3gK15pyEns9O4PrD3DhIbnf8AjftbJkRDA/xoPHKbenbI8QLTh3niDK4Hyaqn58Ks9UCQZ4/kKiGpw2Ma/YD4ZaX+bGXKB/9VpHk675Dbje0scYxT817TtrCPTuhhFrOr6n7z8MyyeDtE0xo5AD6R8jUcSIT5+FSXzRIXbUk0l+ZauXXmQL+2sRXyIE2MO/Uf7O5h89JPs5U0O1hT9/ueE34ofGWDc3D/8x1cyjPvg7j6KJ7tT6PzQQ/9v+SnFaAAAAAElFTkSuQmCC" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                TÜRKİYE İŞ <br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="35px" height="72px">
+                                    <image x="0px" y="0px" width="35px" height="72px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAABICAMAAABLNLzyAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACK1BMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz////8C0LyAAAAt3RSTlMASQIDTeC7ExW/MDXj9lxi+NWQBAaY0x/LChDIyRsIxCCaoPlm8+htYFAYBwtRb4DwzQF2UlSpDKHtD6/WKd0u2/RWz+EzX48FMefQvsUaGceNzEH1WEf9QtwsfhIRtS0y3mOUnyrftn+FO8FD4vdhVfqc17fOIbQm70t8U/KDl+aZjEjrFsA6pZ4cNkzUJfFPOeTKgf6GDe7CI9HGCVpnkrrqhMN4FyJEsB1G7EAell4nrqj7L4gDAbSeAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+cGDRctDf1NP0AAAANDSURBVEjHhdb5X0xRFADwU9OYqbRpGVpGixktCpOhJktRkZBqmKhUkggp2SKKrMmaXZEkQnbOv+cub7tv3tP5Ze479/uZz2fOOfe+AZAjJBS0YQmD4LAusGme7OFWI4PWCOUhciEaG4yKltYxsWho4pDEoniySkikyyQD41hMd8KXQHIKXaSmGRhwLqV76RBBPzISwDAyFZO1DMDMuNzcLAdzY01LZSabPOWoG0uUVS4xkOfkxpmp/PYVkF8gr1eu4jWhxrFaro+ncA14ce06yaBiiorlGvpK0EsMrt8gG1ckNzQ20tymUuQGyzZLBrcopryCLCujUDaIW7cBVG1HrJbNDjtAXgbbkw3u3AVQs1sxtRbSnDoUDbrrSTMzuPHvIR97i1FvMFDoAWigZt9+8pMbAxhsEEt87Pc1JQM0H1DTgsHSFqmcrW1oZtDPB/FgLJobxPZt4DwkprzQEStm0uU6awy0Hp7fQFPn/AZCjwRMTOBoVxQ3mpqKxt1Aj51XODg6c6wGuDlexZDUY62ppecRTtD6dMfwrzrZLRhXD29ML6/hKSd7rGrTmL4OPu+n5TqfOcsSzedUU8Ey55PUXvRf4GfgomLYNTNwSejXZQs1g8wMXWEm/irfGlZ6usDOyDUb2K9nU5N7Q9pxqH1fePMWIWyCqOkakvK3QZwNTqhJ7FX6MSKYwB2QjSZGxe+5e4+ZZbq+i3N4/wEhPS6dqddNSxp0BM9PQa+QMZ6xh4/mN7YxczP2+Ak1dtI3q4l5aoFyYp71kfvaF9ZvYJ6HSHOYj/iCnPOXr4JMnQMk48VxdrVOFOkMn7z4Mmb8r3kH3mRpTKw0wUfkOk/yl0NkuWpG+UkYVHuRMsJStrfiHDrGtP2aamDI8o6awDQ3w8ViTwPvPUyFzcCHj2wOPY1Pgvo+61PeHNSot512NpSbjppK9bYT5scfDUZzqJux9oT5DS/Ch2qdyRGHZcoGn/rFVA5MdIqZoBmbzRNufQPD3hAkPn8xNe45uR5fx0zMdI36cs77Zmj4bafEd3+QcQ3o/wC0lOpM3I/gfwm+n4L5tQ4MwlMYUMzvAjCJObdkhrrANNLGmQmfgf9EwmQ6/PlrEZP/ALnvvlPDROhUAAAAAElFTkSuQmCC" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                ZİRAAT <br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="90px" height="46px">
+                                    <image x="0px" y="0px" width="90px" height="46px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFoAAAAuCAMAAACfxf7nAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAC5VBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///+/E0VeAAAA9XRSTlMABQ8pZZ/J6/r248ilcjkTCAEEDiVck7rY7/Wxfz8UCQ0sgNnpnUYWes3xqEgXBzqjyx0MQP3OXxkoi1k2m75HSdIvbmfWTCKiqh9w5sWvpK3A3mMuxPCzp9di9OKKUxUeMUt8wmww05ZeOyQQERstRW+8GELu32QcPpnyK8wKqyGHN7ZK52FOVAN+6lEGruDcMwJpC5cglVfVPND5YPj3+/7sibJ1jSfBKndqglXG6Mp7tHndWFa5u/M9nLD8OO3Hjn3loW2BrJQSI3iFMk2gZiaQw5HkhJpBW9R2RLi3NbXRNNtPa6mShuEadM9DpnFSg9qPvaep4vEAAAABYktHRACIBR1IAAAAB3RJTUUH5wYNFy0V7iGnFgAABsxJREFUWMOlVntcjlcc/1V6e4tUb6WUShdyWS0U3mRUrCnmOpdqkhWTWpiQS3Kr3pR4JbcXvUy5hVhNWtGINok2jY257uJuzZ7/d57zO8/zPu8ln334/fP8zu98z/c553c7B0BPzMwtOlnKrORya5vOXWy72tnrTzvojRSOTs7dXFy7y+Vuru49PDy9oGPp6e3jy0nFr1dv/47Bffrqgfv1fy+gA2zg+0GcsQzoNNAUeFBwUIgxePCQoabAylATWF5kw8yNwGHDTWO5D0Y4GIFHhnMdSlCEgS8irTrEynt4GjCP6se9QUZ/KMVGffQmLDcmWo85xloyN3bcx+MnTJwkhVtN1mGnfCKdmSqbNn2MywypySVKwhwbJ9rjP50ZFpXgaDcrcfZnSZLwJwvYOXN11vjP56XMD0hN+yJ9wcJFOrP7lyLz4gzBuGSp0kz3x2WZy0X4ilFoW6nb4Kp5Flk68NDg1eJMqFAP2Z2ZJWSNYaINWrtO3Pd6SiCeZEOOYaKl5gpOtM5DiyqfGTYWFJKhw1qfTbKizXPde2xR89mwVXDWWCVA8TaBeVMJyTKHoZMtZb424S7bd6TxVNEubHZnCaWO6M6Yd5GBfcFuTQg7gyZ8RzFZnrJECI8j7GFze33ILhTp/feVaulYW7r/wDKy3Pwrhj2o4ouwjB2CP3D5Jv1EOrSFGA8L1X8knQXF+ijZst2xED2sTQUJU8Jx5i4+A7P9cJBP/pOi30L43OK9lniC7fUkfksrCTbqlFFGn1bofLDUAdSxqM5IAPD+2gjNyasId3Wcnm1MT4CBScZYLoZ46TRLn2Io/kb8S9YZE2iu5ixAVq3UMpbUvde3prB19QBOzAsW4FlDlXMWAAUC4nyDbUyDkJHcbhL8FD8JgQ/JnO+EwYWLpxsvXRbaxAfkp02oHoUSVCZ8D8AyZ3+fH/jEcboi9KBmEmtJp4u/StrkOcE3wTw2q+UQi0I5wDBUr8EUVK6owRH3v+K62AxZUG1aib5RpP6RBGs600NThbL7iY5DGgHqM6gqgzDEVJND11Gtl0Isr5YNiL9B8l3Myjayz0T2o+EO4p1WsYJaLpLjDsDDQQqCegM4l1Ktk0Ds3QI/Y0GMngUwZC+jXk2y92YIVTubL0gR0OWDqekQgD+WTRzswhS7BXAdqX8RwPW/7vCSoQcPkhKf07WeCim6KFdq7p6XFX5bQEdjMp4kpTSBahroime+A7AHqa8I4ALueFoOJvRvar0+FLmPWu+qKznLYmbrijUxjhSkO9Uy4B4eswDgFlLLvFlHvU+co3qAgVwsZVZNw3hXZ/tymha0mR1AnunkTFjrRbASTZEOYI6B4BY9dCTZqexC1DNezejVY1Lqe4+o7YF6FF8/v5O0D1zmg2u1fwA8bKNqEkSj7U9ya19mgaq5ljy5LJ5qiUrMpGnS50uMnPrwL9V4jGtkzuMHbKkbaaYVqN6ENMzmE8QNmZyR5MJu+n1yVses6EJN/XY9XWWEJ7lnfxPVWMhCx3HPSKSMHxc5UIYeadRRlz9HXyoOTzKE28wntzIWqlYJ6iFofZJN0uauBEYpl8JIzIZa3ZVZhbe/O6QXGTBb5ZIYd0N9AHFhFKusILIq4KIIu0/zpQIGobOft4rUmAvyZGilr6JFQjvhdvKvldm4FZJcxHWPWXCPkAnHWHxEyZzX8IWo9QDAR4AmV2D2xy7mpgR/6svRI67RXbiFHiazSnaSJbPok4V1uDhaWdEvFjYnBwd4UONO0shu42y+QO2Bu/RVg+oY1bo5pjvn5+cd5h8IEcLzzpYWmZrlJLfvJf2VmtyoM7E/NwWSJw1OnnkqlCKOtxE1l8ajrrYQFNjTktsY1YNs1hCFu0hrVevhGFiY1nIKI1XKO8/+Cfo2E8F2LPsL+EcJ3lDaR6+iCgvty1/N1TCiumqhId46IUZPK9/QptGyQS1fKKrtLDsRHYbnWUEfxlVyYVlGUY1WJKm7pOs5VVM5E/Ic3753cHSeekTN/NEfPWDyTV63vKekdqvajBGb7+BcGpujV5Une2f8jXM9rxmv0zQVg1SCJxoikoTaLmxHw0v+2ZaH+n7hfV7c4GawzuYZGIh/s6sU0NbwVJxKZBdMQ+/M6/+gekxXnLHjpOvcLr8AY7nXnsQ4Qvq+ljZoe0u2LuMCU6wsJNPRtveFgvS1rA4Ek1Kyfmv7jRvtjblKfftVP4NDVyr05hMWx1aWNYXaVl9VwRvEzMzYpnqlz/xvgjFGXegAbyNer6XMA1a+FUkHklWpEZnXtb47n1QUEUFxpUTkz4cVvzubgRSmRltYOPl7/W+X/gdgrB2xQTaLSgAAAABJRU5ErkJggg==" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                YAPI KREDİ <br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="58px" height="67px">
+                                    <image x="0px" y="0px" width="58px" height="67px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAADoAAABDCAMAAAD6SOYTAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAA7VBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///8nU0UHAAAATXRSTlMAQMAQ8BRQQSpgNgYIPNBwkCAJh0h+GxxUgOAwA8OPTqknNHUEsJF01p6o6lghwT+ITbi9C7Pc3hqY8woWGaD3/GRGeCgHaVoMJGwVS2tCs/YAAAABYktHRACIBR1IAAAAB3RJTUUH5wYNFy0d4PovJAAAAWRJREFUSMfl12dTgzAYwPEwxFI1hFqrkLra4t5bq7i3+f5fxyaOS/Bh1UOt/F9x99zvUi4toQhJaUxHCRnMjJ2VhQ5Zw4JW7Co4t+0RTke1MWBFLKjDCEgZMzh1gZXLQmtkXKF1UlfmE6Qh00lnStkwmXrMU6jPqEzl7S8LbeJpkM7gWTGfw/MQbeE26vSuIRowW1DcYwDV2EIxdNHlLfVDP8pNl833/EpemrI58XTFklvNQ6NlpmtBtPWsNOWnHk83HKhMNK5UukniqqXRhJKp7yW0lUhTKmjVb9yrjraDHR1sd6/AfXXYvgVV9HeYoPaBr3Z4lJWSL/fpZqfHVO4kD/VQ99R966yDzHw0/PywWn56Lp6lF/1QR2yK/tcodL5yehleCXod3kCUn6/QqU4iBwdA414I/jO9de4UWrWpQu/tB5k+kidlPFDvw79HDa0l6DNtgJTSJqdd6wUcD9R/uh+lr8qNH2zoCYtWAAAAAElFTkSuQmCC" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                HALKBANK<br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="74px" height="74px">
+                                    <image x="0px" y="0px" width="74px" height="74px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEoAAABKCAMAAAArDjJDAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAABHVBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///9POaDaAAAAXXRSTlMACBIaHyAeFw8EMNAZghVMZQ6H99NO+ttUT+O4C5rxWiXUlwZJ8MYYAbteCr5pnxMr87/aRY6o601d7aacQCn8yqf+BYjiSyJnYIN5NP1BmANEzi0HJ4RRqwwWIR2rERryAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+cGDRctJlHxxgAAAAHlSURBVFjD3djnUgIxFAXgqCDYsIKoiCgoKCB2rKhg7w37ff/XcFG2Z5Osc5hxvL8Y9uwHhGwaY5Jqa+8IBIOdoXCXLCmrbtKr5/9QvX0RMdU/oNZwg0PDNBIRUdEYjcYVpLHxxn2GxaE0SauJgARKTDZv1C039SMRJaeEUmrauLNpuShd0mom7S1lZokclpOySERzWS8pN0/ktByUTSJa8PxW+YLLslMOqej11xV5lo1yS/nFkltaWiaeZaU4UoFWXL01vGpctFlrJsWViNad1Ibtslll41WSLxFt2qUtV0BSlmA5ZJUi2+TPssV2rNSuR0hJItozpco++bKckYOcQR0Kg1LJ2vLRmB+L25V/ZYklP5ZMUrfkkqqlIqlZapKKpSrJLXVJZvmRuJY+3lf9STyrdvT91vGJXDolUZ1piez5xWVGm/LSwgezzNiVkLq+MT/0VpikO3YvDjwY0mNVnHxiUXGA6jr1LAkmWFySeNGpV0nwDUkBfyCw2YGdAdhFgQ9Oix5n3CCDG/pwAzJumsBNXrgpFTfR45YfwEURcKkGXEACl7XIxTZwC4DcmCC3S8BNHHJr2SjUhhe7DccdDiCPLJAHKQx4vMOQh04MeBRmr79z1tciiuXfP+qVSuqzVJMlvwCAGE2+aeeQjAAAAABJRU5ErkJggg==" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                FINANSBANK<br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="80px" height="51px">
+                                    <image x="0px" y="0px" width="80px" height="51px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAAAzCAMAAAA3r39rAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACalBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz////jWfv5AAAAzHRSTlMAF2Cgz/T14b2JRAVAs/vqGSK694EHXvbZ3PHXwbX60yV9olYfQbn+7610PhVS2us1dvJ4DRyVPQMYsCFTQ+7QXQZJ7cgCG4/WUAF6/WGxkCOEnDLDWq4JgBpUWaa8zG+fHvMMLYqGHS6WfmJpVc3O3TsWD9gUJLdOZzTohypIY8AmBGZ5II0KM6GSbDyssqqD+QjCiN7GXCjjOPjJE8fEN5toMV+ngldwnqnk4kzKcYWlNo5PQr7mOkcO51hrly+Ty/Dp5fyvmTDs4D+0EmBrAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+cGDRctMdIiQ8cAAAO9SURBVFjDpZf3Q9NAFMdPEBQVZaiVYVFUQIZVgVpEGQKiBbcCKm7ArQiCKEPBPVCse4B7oeLeG7feH2Uuybu7JG2a4Psp3/e+9+nl3l2SIqSNXj6+vf2w0fDv0zegX3/kOQYEDjQMozEoIMgDLjjEPE2M0MFD3PGGslu19BkWpnPj4RGRw62KTNQILW+kXPOLHjWa6DExsW5YcWPjExIRShqnytvGq3kTpMLE5BRRpsa4odnskxykmDbZTS1dyZsipUPk9Z2aoR2SmZUtFafluFuH3DyeNz1OTObLyX5WjX/GTKdUcxYUul/ZWTxwtpiaI6u5cRr3PHl2yDHfU6uiON4C6X7l+TkXqr3WReDMLvLc/GIGLBH7sVhWS9TO2KVgdJR65uFeDLiM6GRQy9XOFVBxrtTh4VWU51hNJrhGVmVqYzk1Vujx8FrqW0fkelAbVL5oJ1Q26vK4W95E5GbF/bOIgf6iBKs+kDUlmsgg6KNF4doCK4Hm5ujztrKekINZCWKbwlVZBfnq7fo8TLcCqhFXClQyb7LV0sbt8MKLpEuN6ojeCSqQM/nvoqZ8L7x61mPUQBKNsNW4lRrYRD27vfBsZdzB2yMkMmDCjZzLh1q8NXhGM8dr8RcygaD2Mtc+atlv08VZDxzkeOgQydFzd5jajlBHSpQeLtxeixRxlGSPgaoEX6sDUnnHPbfiRFtTMVJFqVA46ZJFGlhPsRfZaZ3pRVSkq3nojJA/C2KKbIyqpvVz+v2ILTqv5IlzClBttwuptH7xkpcdg60Nio+HJJKrA3VZtGQ00vLaem88ISKrOWA5ybTLYshJoiy0RejgVgM8jDtcDHiFLC2Iq6RamESLzlZDPIztdEh2qCCvgVpBitfZr5UY5GF8QzGnm6BuCeI2490xzMOlMOYuUXSrC9v6HnsMLbAYB1pgFTsFUQ+EKoyH0wOCgu4b57Gz9kC4HguIhziXHXNXlxkefImkkutHwHg8LJE1+IkpHr4rDRtFrp8CJJo7mAXmeDhLGvaMrGcLQDje81iTwBfSuA7h8iXSxg3jfwXkkBbLRR7tbVre6FdmefJhe02u32h4qWFmefABFC9cFr7VzM88D8tvKXL2MzXrZ2pDSwFb+R3mHxRSLDHdD2GjjJDG7ifivQIX5Gseh/EHefRSIrhvCFT2MbQnvI8w/oggXsmnt/3T0M/ePrA8hJ0+oL6I2tr99Vu311eRxwil31nI8b3HFBY/gtmK1fw3rfvnL76jzT1hrO4W4/efrs59f5X/5v8BlAhFqg15ArsAAAAASUVORK5CYII=" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                VAKIFBANK<br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="134px" height="16px">
+                                    <image x="0px" y="0px" width="134px" height="16px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIYAAAAQCAMAAADkmPf9AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACJVBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///97jGmDAAAAtXRSTlMAITIvIzgXCjw/FjEMJikkDSoQET4OGfRRoHDeeeD4TS7+NLD9QMBQOu76WZXWAutk8bS44xJK9kj7XkJTUqxf7zmo3AZU8kNgY91sxsRlcuUtvINolHQ1v52hSfUnfI0iu+jmCSgfBPcbHM8Bn84H0aRnc9eOhYTYjMMPzPkg7M0FAzBGpVWAJdBcdecV2/AUsu1vo9+YLIlmouSHauJWSxr8N+lxe721YZp21NWGnL65CBgzwjww4wAAAAFiS0dEAIgFHUgAAAAHdElNRQfnBg0XLTpF8JpPAAADC0lEQVRIx3WWZ0MTQRCGh9AhCCQBQQWMJCooVRB7gdAELAiKShAUkoixNxSREhuKYsHeu6Iolvt/3s7s3uYux3zI7r6z995zN3u7AeARZcGIFuOYWDXiqB+fkIiRBMmxuki2ghYpZDBPjFP5nBQ+xmwaQDoTbaTZHejryBAXZc5XKLK4kM0GC8hwIaUWAeQo+sjNEwaLnVxawoV8PnYl0hgHboClrF2G0vICFAtXaM+yUhgXFRsxLCVkVwqRGEqZnRuUC2WVAUOpqJwDY3UValVrNIrUtZrxOgPG+jJC3gBmGMpGmu6QituAoWwyx9hM99yyVRa2mm7Ffmo8OoxaFJW6ehAYVQ0UjdtYookMmvGFYWFajBjKdjOMHZTbuUtSWFBp3Y1Nm8Rod+9xoVayFzSMMhtFUgfLUF2zcNa+/dgckBhU/E6vEaPLfZAoarolBfQwxWmxHmLt4V4NQytvH0gMXTh9TPYXsX7gSH+AtUeDGkb+MZx1/IQBQ8TJuDCKepROAZzGzhkjxtl+mAvjHMqN2D8PcAE7tRLDOoDKRXOMS4NhFMHLTBq6Ip5q2GrAaLXNiTEyqqq9FXiZ6knvs2hMw4BQLs67aopxzROGcR2loRw16Ku4YSzKwE0+la1K1zgPvMEtVb1NK4AZdGK3QWJAEyoTd0yL0pKkUfjvGh9x8h7HuB8qHULlAf8Kx1lWXPiQZaYAbAVGg0ceiRGkT6Zch/E41EUzc54ItzYlIp5yjGyAhGFUCp9pGIXZFM9fsEQHwMtIg1cSAypfS11gqO/7DW1edW+JIn4i0iWQqWFA9wBfjGMcQx/V8C4QaTDRKzEg4b0ZBnz4iJLrE2J8Jny+GdhSEbJdYoD9C1l8zTDD+AbT2OYJg1jcw76HYUCXKQb4fpA4rZbQM8l6M35tqfzEGvgkBnh+0fSZqEiMZr8Xn7VHrvgpNh4eDMMYmzXFgMHfpM5Wwh88jf9KFw8evlF40MdwrY/O7FDxv0R9WEbBhym7NEjDTKaXyV5eePHPIIMf9HwjCkaTnP4fi88hRwcFI1EAAAAASUVORK5CYII=" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                AKBANK<br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="66px" height="66px">
+                                    <image x="0px" y="0px" width="66px" height="66px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABCCAMAAADUivDaAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAB4FBMVEWbkHykmojIwrfKxbq7tKaroZGckX6dkn7Buq3z8u/////6+vnl4t3NyL6zq5udkn+ek4D4+Pb6+fjc2NGil4XW0cn///749/bU0MepoI6vp5fr6eXc2dKso5LDvLDNx73Jw7n+/v6yqZqxqJnFvrLY08z9/Py+t6qqoZDGwLXi39n7+/qvppbOyL7w7uv29fPHwbbs6ubr6OTZ1M3Qy8HKxLne29SimIXAuazV0MjHwLW2rqCon4339vXh3dfy8e+dk3/q6OT8/PvQy8Khl4SflIHq5+PX0srTz8alm4nZ1c3g3dabkH21rZ7f3NX9/fy/uKvSzcSzq5zp5+Lx8O2onozDvbGgloPFv7OglYLX08vn5N/7+vn5+Pf08/HLxrvp5uLMxrypn47w7+y5sqTv7enn5eDi3tjb18+ckX39/f3x7+3n5ODp5+PBu67SzcOmnIq0q5yxqJi6s6WtpJOkmoft6+fOyb+9tqmqoI+mnYvj4Nrk4dve2tTb19C5saOropHo5uHy8O729fTW0srBuq64saPZ1c6jmYbLxbvg3NaimIaono3d2dLAua20rJ3Cu6+ropL19PKxqZmtpJS8tKfMx7339vTz8vC7s6bv7uqflYLk4dy/uKy9tainnYsO4US5AAAAAWJLR0QKaND0VgAAAAd0SU1FB+cGDRcuGyK02dIAAAKCSURBVFjDY2AYBSMUMDIxs7CyUWYGOwcnFzcPLx8/JYYIMAlycXEJCbMIUGCIiKgY0BAucQlJCgyRkgaZwSUmI8snJy+qQJYZbLxccKCoRE5wKKuoCsFMUFMnWb+GppY2wglc4jok6mfV1eNCBfok6RcxMARqMdIyNjGVM4MZIUiCAeYWllbWGgIQjg03ULetHZCwJyMsQcDBkYvLydnFFZjI3IjTgZEp3LmcPDyBtBcXlzcR+n18/TTRhDT9JTzBjAAurkDCJgQFc4Wg5SkW4VAoi5WLK4yQAeGqwBCLQBWLRKQEdn8uPhxu11GJig7R5oqJBSciXl8XXFbEceGQklSP9xNETj+KCYlJWFU6JuPxAn9KKmoyTFNnx1SVnoEvGDJloHqzsnPsvLVys7VDODAMycjDZ0Q+1AQreHwUFBahKzIuwGNCHlB3DKiEc8VnTzEeuRInLq6MUmChIIzPBAY8hblAGZcTBwMDMDgCGMgE5Vz6ykCqgourgEwTKtUMq0B0pJMeuY6oromEMGqFyTTBt84ByqpnItOICh8Yi72BXI8MBlBJuRGJlBvR6EqxEU31FBvR3EKxEZyxAhR7hKuVUiOiuUJs2pi82jPJNkE2F1Li+ZKpv6MzG1pmdpHrBNdyJ6gRmNUUqPx27SbCkJ5ecJMwpgpdoi+IgaF/AnEumZgOMmPSZFTRKU5TJYWnEeubyOngWtA5HEmMcQaXoZMK8SGiwsU1U85LelYiI0xE0g3YrLImIVAzG7lKQDTbbCBRmRg1Rx/kLB4STGBgqGoOQvKDAQ84juJIS2tFc5E4pY1c+gYuJOkHAQcEU0mvep4DyQYgg/nFpDtgFIwCOAAAJG5fSBENNsgAAAAASUVORK5CYII=" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                T.E.B<br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="70px" height="70px">
+                                    <image x="0px" y="0px" width="70px" height="70px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAMAAABG8BK2AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACqVBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///87YsnXAAAA4XRSTlMABCAWAQiq+E8q+8EKBVn6DXMcB2wQAjncDA/IcAZp6hRK4HrAtFQVO1KY719GKxF/vbBIHdHhg0WEssbW/eTbz7ygMLn0ofN2Dm7Z+euXRCj+nI/nRwNl8NibMYDlPyIvpMp+NK88UPF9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" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                DENİZBANK<br>
+                                IBAN
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-item">
+                <div class="panel-title p10">
+                    <span>PAZARYERLERİ</span>
+                </div>
+                <div class="row ">
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="124px" height="28px">
+                                    <image x="0px" y="0px" width="124px" height="28px"
+                                        xlink:href="data:img/png;base64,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" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                SAHIBINDEN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="97px" height="35px">
+                                    <image x="0px" y="0px" width="97px" height="35px"
+                                        xlink:href="data:img/png;base64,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" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                N11
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="101px" height="34px">
+                                    <image x="0px" y="0px" width="101px" height="34px"
+                                        xlink:href="data:img/png;base64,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" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                TRENDYOL
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="119px" height="20px">
+                                    <image x="0px" y="0px" width="119px" height="20px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHcAAAAUCAMAAACAh1JMAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACiFBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///8luE3JAAAA1nRSTlMALpAT1v6BoHAQW/Al9awCFg0LGAcMIBxBBAgOBQEGmpHu0ktWy89uA5zQKHno96gjjOzNXzS2YNvCPCfDi+A9st2UIQmF6vurRbny2o4b/UaVtMDtLMiGQNP6STCWUr3eYusK4of4vF2nd6Z077DHYddXErXn5b6PMfR82XtjFZuSNypIXBoRa66vMz6lQuT5Jm1mk9hQmcZ/ODlpPzrBQw/hNfw7MruhH/ZViY1eZStv1XZaKeadTx0trX5UaMlT1HHfgp/O8UeDdZ5KoxnEhKl6RCQXET/LCwAAAAFiS0dEAIgFHUgAAAAHdElNRQfnBg4AFyiYPC9lAAAEA0lEQVRIx92V+XdTVRDHJ7ShPJJSQisaaUqhIuntXg1SSgOFgmipFUq11ihLCJsSUNlMhUKLViwgi8gii9awFAEBaUXcBdxX1O/f48zNeyE8PR45x3M4h/vDy9y5M/N5b+bOhBzAAPrvKy3dOZAygEE34SPLAGCkKm6SOxhw3QquOxND/j9u1lCPtR+WnZNyekdSGjo8Id95l9fk3p31zwjvCP2T60tqPN4Ubl6SOzJ/FDC6QHb3jHEC9471ExUqVVRcgtKycsFXVLLffff7KKDUOM19YDycVROIqpWaKJ7jlArIw6jJDBJNmuwCaqdM5YO6adPx4IyiBPehh+vhnNnwiOYmVuOjRLNMebaXmoAmLc9pptzHTP3j1AIEhfuE3rc+SSEpOK8g0CKPp8TgaWfCvt5N3rlamqe58804C8KauzCSvwhYTEtYXrrsmUbgWeFieXQFP8fQSuC55wumMOcFi4vSVXM5+Oqwncsr6GPKiuKKEqCBxrIifeka0Rt5C4C1xes4uy8KN5ZN1Aa8RPwR6znEBqDEx9x57UTFbB/aCGxi/WSlOixurJNoM5+9bOfGNrzSVQ5U1hG9CmyhmcBrfqqrEm43O3s1a6twt7HbduD1ND7bHgqFuncAO5m7S6rDddr9Bh/sqXiTXyOZ573C2se/du5+lv2G4ekK7ObPiGaz6wFWTRKu1zCGpb11kLNxyOojjucK4fqawNzDEu8I58BRqnXO2e4k96Ccceajdu7bsnkn0pMIE32XLw5/IuXo+rY3rEnob+CyTTxorqPMPSYhjgPLyDEkps1dUy3ufDkbwIm0c8UpLLdu4YwTzGX7HbqhhGvUyg0rK7Nxe4GTfqvnmPuepIwvx0rJ9+aadHY6ZXFP694B8tk/zmKWy+SGeHOGozcTvc/cs+y0k1W6j84B591EH9i4tBoYLDMpIyMjzNy1/BIX2L6v3+WSnBcCH1rcSi52Zytw8SM2uERUgBTuKbnIRHwdo/7lQA3Le4U7Emhj+WM79xPulNOffsa1OaL76PP1s7i/9tFiQH0RKPgS+CrZR5fb9vNrBvN8/TwgBm46mcrlOHvOll/hfoxShA+uDtqi+4jr8rW7usJeX8o5bt6qnnLh1mr5Gwd1lJr68R6L26/38W+JvtNSrCeF29eaiCLc8Ggt1/KLGR2Nlv4QuZX6nk0Detz5d8lcyfwhW9f3x5/icDY5+PRAkwygRdt+TszJK0qdidRzPrbKHI7MgfOXY4XmnKyWwl/ka+v69bBS64jaf4sDVcMnKuWhC9O5Qtd+V6r7b1O9N1CUZ96rFhrxR5c12h2BztwbDP291hl5wvYo/s6+638vxqU/k/8ZzUW59K9Lc2/Buk25fwHOAa+aV9Jx1QAAAABJRU5ErkJggg==" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                HEPSIBURADA
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="111px" height="33px">
+                                    <image x="0px" y="0px" width="111px" height="33px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG8AAAAhCAMAAADgSQVOAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACjlBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///9/4o5wAAAA2HRSTlMAGX7F8f7jrVACM4BXEYTH2r1jAdm7bQYFXLDixHYUepCOJBN0uNfWt3AQTjvL2GEDb/gV4BreoibkzzHuRg9V71HQJemxs13Upyj2I1v9WshuHvfRqNs2+wi56pIKViLT7MxlBMGXyjIcCV5AQ+WboIiJ/IayDejzLXwpDN0OGzhMhznwSJNohbYLeZj1fXWDIDDtYKVBwEWpVCq1PhJkUrR4SVjJc6GuTc6Ko9UrnuY9zappw3LrazzGSr9TP/khixcYFpwHHV/cmvqUf5Wk54KMrN/0LycQBX7nAAAAAWJLR0QAiAUdSAAAAAd0SU1FB+cGDgAXMxJZ5okAAATuSURBVEjHrZb7Q1RFFMcPL2VdwXBRFhTk/RBEMAQRBakMWGBVEFhQAWnRhEXETCETUEBeJizgIxCNSg00lMrMxEdalFT2spo/pznnzr0sgkssnl/mO2fOnM/O3DMzC8DNzt7BkTnNm++swh4sUKvVC8HFddErbos1AC5qB/clSz1AMq2n1zLGHJd7+0j9Fb6K+fmTJyAwKDgkNGylNB7Ok0WAnd+qyNDVUZIreg0T5vAq9n25ilkbS544zbp4EusDKDbBXY7dsBH7iczCwtCTtEmMJ9OE17j0ev0Ncm0moLfFjCUK703hSUkVIg2HdI4TsekZ3LHyeV6m0tNvkXmbtwrXNu7Iyka1PSeXPHmCpyw5XRaGfD5UgGrHfDfy7OSOXU4WvEKAIorPLaapRYK3Ww4okZf3FoCRckULHmOlviFSUPCevdS+DbAP24IygHIUq2iDTdwq9lM2I0AlCm+AFGwPCB5PVkXbZOCOg+/w1dHGo+eQzHsX4PARFFvzQUNAE0BeNW9reIgK1z8PZHsPx7OPAryPAcd4kQHmT68VPC8NJNIicSSqrh4XDiZ0+Mq841wcoA/IxQnB48Va00CEHdzRKOMWGHB8KVdNKPag7ySqZMGL4I4cmUcnoqm5pXUSTydj6uU9N4nYtvqU9lMfWPDKgnE4CHOdRtWBzm2oWgRPK2elA+fTeUz55ArPzIUaRRcXYQpPVe6ml2Nl3k7sdK9FeQplM6oeVGckniNY8s52W5TYDLyAcxaxgneeOkmkP0TZg6oXVavEa7Tk9eHWsAuZeZ4z81SlKGI7+vviFd5Fqs04iR2H+hKqj1ANTMOjg/0xd3wyM+9TbC+3cU+jwqMlxdRKPJp6RdnPq1N5Gvwc3UZ5B6zzPsN2kDs06XIauk/0/eJTNmPPD1UgqvapvChshtBxDdV1q7zPsR3mjho6vfw6rGukr5e9e+hGEr/SE7BzDrOloep/AW8TL1gfOpBH8q3xqPCdueMqEyu9ZlE/N8MB8DrX8+Psgwc/RjXNflLojaKRL6RJB63xgrCNbPA/KcW6t8GXFjzmBvAVtiUNI7ew/RqmqZfLbJLdtsb7ZnIsawIvyy7fSOPQRLdEOx3vjkEMf9vE1c0Ea7yyVBHreHc9o4vEixlG7e+Z7t9b0fqAPtzDZTIutw6m48Fdikj/rgwu6YuzxDXm9IiLdhxYB2KX8Kmyu0CpRnVQFJ/di2Xf+Vi+RV288XmD79PoiTL84ELe5Uxc7K7opftTG5GypeIwqmE8WuBhNpvtUIxxQT9Sy8WPUtaMwp5BM92CRcrzMPZ4XxtMWNZPanvPR6KTyKdelHPYwZzNOBj3hAp73MOm+aFp/rMJr1f+z+B7bIMl7P/5l1ksO/PXxeEjXfejN9jKg7q9bE2lbraznjLmYhsPxvgj5jTgrP2f4RrTb0FlcIaF2IjjlnwbD75fnmrmUN1pXi25u+AJq7KdBz7XqQJ+Hw9PtBLlcbaK/vdV1oKOsb458ABGxL3ktP2pZ1f+1E00hx8apYeapVYA/m/xmhOOZ0wqVipdnxs6/kfzQufz/J+m8+qOP/8qqZaHnpXTpkf+/XCOPE48XsBmsNJeI4XeYZ5zxqFlqCNfDHPvHJbjNha+FBza0cDQ6qms6oEr/7w0xPOmGs5syVkUi/8cHjQ+u5XmWvhvlK25/gOfU5jVprFZaAAAAABJRU5ErkJggg==" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                AMAZON
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="85px" height="55px">
+                                    <image x="0px" y="0px" width="85px" height="55px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFUAAAA3CAMAAABKF/Y5AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAC9FBMVEWckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///9mdm/yAAAA+nRSTlMAARZqy/jzrDICOcbmLEHZ/fv+ryfDsZTs6AQMktUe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" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                LETGO
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="120px" height="24px">
+                                    <image x="0px" y="0px" width="120px" height="24px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAAYCAMAAAAGTsm6AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACr1BMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///9dCSxOAAAA43RSTlMAAwYCChQTCKD7/bgzG7mLn2Ut6D35ayPre0wF0HgBHSsNl70kjmkaMBwnmNbuejWB5PqoKSBDT9LUOSKGj1apFvSjFYjO8EBg4+Av78t2/jGktjYSk8FSKCqAg5VGf81IGWOCsK5uR0mht5QPN7vPTZDnEG1zjJoJQfUEllBvLIfTLmimavHCTmylnDzm33T8YshdwAdwC1OdMvLYF5n4ivNU9lshvKy1zLGiWJvtPlriDOHb2dwYfTgmp8WS7N0lq7TaHsfJcp66xlc/18TKZ1WJO42+da8OX0qy3l6R6dVcrXwoXR0AAAABYktHRACIBR1IAAAAB3RJTUUH5wYOABgtb87HJQAABK5JREFUSMe9lvtfFFUYxl+WFZfdVYyLiuSKXGLFCFhISLTAgAVEV0xQEfISF6+BgLpmYilUplxCEFMREc0Iu0ESZgKVmmkFqKVdMOv5R3rPXLYl+Sg/ROeHmfM+5z3znXnPM2eGiFw0rjS8ace5jaexblqdO/QGo5MyYSK4eYw1eJKgwP0xh+DpJSnwHmOwj4zBZCWeMlURfMcYrGCgnyaFfo+rwnQpNs3wn8nHgMCgEeZqg58wOYIQ86xRIkMDZ7OrnlRBYSFCfEoNES6uHBEJWKJmRgPBI1zhaWCO0o2J5SnPzH0EMm4ePwXNB9hTzzpIz7EWn6BGCzh6PlbuJ45PSraODE6Re9PkxFTTQ7naNCzkk3f6Ii2fFttU1hKiYLWfoeGhpcCkF5aZM7No+Qpp5sps3aoJfA7PMehyVXD4i9kzV8Nrzdq4dZH8Fsa9lJdf4CeyCwPyAtbL97Vh4yYzUS5gyM6Oi8/dLKlbXlZgebRZeeCiYjFgBLZKGWs3Q8/zTIniHktKqUxKWiWDtwHbyR07RKKdaOcrYixwF1GmlJXJ8quiY9lNuyWlsByxSgn2vPa6JO3dJ47pFYVyxXxhi5cTSoFKounAG0vf1L+1RI+s/W8D/gIcY8MBE6XCMv+gKJKmCtU1EbV4h2KAuu28VjF0CDhQWQ8vPwbX6zwaDgNaR/kbFx4pTzSWvTsv5aiLqu1AFTnAh0l7DMebiI5Gn0C1hlybUcngky3YyBNO1fIdtx5wo9PAGaL32CJnkdpAjVV4n9rwAZE/4MlgsWQMLnXy+OT22HPDvfAhPnIGfwysk6JFCNNtaAM+YbANn3YIzX9TJ6NXu3BVK3QGPTbRZzjBehSqNDac12V08R0x2Dwc/Hn3cVFk43CwL9+kE5ide0qKZK83VzQwOAHNF5T0LyoA60VpzPblGUrGJRbb0VMq+6a1mxRwmQouvWSRhnolI+1ygPewScS6mYIkcB/wlYhcv8bUnVZ/u+Tq8m/gdZnrL1yxBljeDZy2msV1k3Ge1+AK6qgHV63efWz0YmALj6Qo4CWRiqu7RVTt3pv/rVF21zUgqeBczaIortZ3W1yvAxdvFFz5ntdxgWffmrNNwlwrW/DDLPqxf8A6mATbjMs+qPM+c+HmLQYj42AEsJhu8/4bFz2YQZ7ATzf29/H8mrVEQekK1yJZOFHqd/0sVs5+Rx4ZIPHBMgbJn48Vpnzp3NLQWMuvU4weJXNuyolc3H3qvpcsd3rv0l35nblOVCTOuVP00m6Vpe4Zs+WVUvaTkiOirOvPdqVN/MVEIXd66rXUlJnm08XvlUvBcbj3FxJtK+JvWHFbf7Q9MxKWtgHxYf/1KhuuXJTaENXa/FscSx0eJWg2RPM6Xuvs3OFHg0W/D1Goyj0WIq9sviokisjF2ODsN7dlau/fPw/U4DCHXfJ5MnROo/YH9k+ryjmkCGa9qgxxdA8VTskhLX9oaZQtaRj4wTarVqbcdig5Kvg+BwGIck5uDesYLXhv+58PTzgpQeb/813puK+Abfwu+c0d9vfV5DZa7qObaegvQ84tZyVU+Qlx1/x3lFFWKVUCT/q/uUTjtvYg4d6YPvDf803KF8tCpjEAAAAASUVORK5CYII=" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                CICEKSEPETI
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="110px" height="24px">
+                                    <image x="0px" y="0px" width="110px" height="24px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAG4AAAAYCAMAAAAs/jgVAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAC0FBMVEWckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz////AVOx1AAAA7nRSTlMAGOH48chzGwF52St68tY4BFzY2mYMk+ZHOtH0iQgFRJmajlkdcZeVJW27wL/BNSHfSw24/GtyU/ZfVsoWD7VNUP2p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" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                PttAVM
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="100px" height="37px">
+                                    <image x="0px" y="0px" width="100px" height="37px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAlCAMAAACDOLyvAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACiFBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///8luE3JAAAA1nRSTlMADyoc0fJHLeT7YkTxgAFf+p8GfboEnBsNuOMZz+FeQPB8WoxN9nj9bDTptwwDmFAh2M4Ktes4EsSa2iMIqwUW3sYURijurW49kFGDWf5wo3r3VCTbv3K7SmglFRDoYNDg9M3AIGYdiLACIrmJHzlYrL2XNTuWvKh0TkihSTygom3LaR4Of1L49UNz7weZE/myk9RTnZ7swj6Gs5Fdp+2q89djhJWFVhjmyiszm+Ldw9/8YVdbMcnTa2dBML4myEyPi+VvewuC53Yn1ccRak+kZKVlCUIa3uKcywAAAAFiS0dEAIgFHUgAAAAHdElNRQfnBg4AGCb4HB6tAAAD+UlEQVRIx7WW+V9UVRiH30EQl5mJpsYGiSRZptBppnBsQcEQQ40BS6iQy4yGyFLBuEEaXUUsLbHNoiwjCrWiLClN07KibN+X79/Te86Zy52RafXO+8P53Hc573PvOe95zyVKJrY0SrlMSc+YmmpG5jRg+ozUMmbaIcThTCHjkiwoudSVMsZlmJDLbalBuGchTtKvSAXDk40EmZ1pPSPnSlwg9plWM9JyMUmyrrKWMScPyeRqKxlzs8zE+QWFpjLLbRmjyMzqvYbo2mJTnzffGoTvOjNnoV9YAteblhtyrGCULDAzBhcq2403mbZcK7ryzWa+W0oN46LFcZSyi4eULzGy3VphWp35E4W81Ir1qlymst1WkmCu8iqzRX1/uSzgFb4LzCtlKd9uDYOoGgjVTDYvDAK11t0sq+64M5l5dV197F656+57/m/uBofx/muSBzRqMTfQ9A+ZwvGq5nDMMZ4jWPvv3qZxHe7924AImuPV9XyD/2cIpbU0XgRkQ2tbbXU7P3e0Zt93/wPySzu7ohs3bRYBW7Z2N/c8GCDaFt7OqqslWv9QL9HDur5lU13djoBvZ9/svqp2A+La1da9or/I0aUgux9xOMrZZQ/KE9JOj+4RD3sfEy8xTZ6Px4l2qpOyb0AlKY9IdT+FAXk1BFVf2BqDPCHvveCTaJMQ51PA08IFPCOa4YH+QhQ++9weDNrYj7zo8zy+UGZHxsGi2n35sSQvAs0v1QGHGIK+l4d4XPfKRh4Dyh8FhrNfZV1BHEC9W0JeIxoBDh8BeD2OAi3sz32d6BCHVgCRDUQDHgUpBaL8F/sG3mRID9Eot4S3iHTgqPR3AEtyyDmiIK0HOFGj3JNhPmujgN6NkK7rtcDb7C8S23EMTc53+K2Ks2tKFGQu8C4HHcfYe0AXh6yVdfM+EJb+E0CV2JgMCRH3xkmzutiif2C0wx7WdglfOoYo85T6O1J70jLRl08Dfjk9wqPfgHwoPonluAGxdyRCogidOSukn7WP+PM+9uIc+1Z3jRwDPpFJeoFPZczZcFJIrywBKg1JiP4ZcM6dAOEtWFxBo3pAaJh3omYc+Jy+qD5P9CXXhUwyPw9fdZL2dQMlh5QMwrvqm6nfxjbe1wwcTIC4v+Pcw3xt2dYba9LtXjOGsXGuoaHvVfX8IIrcC++PySE0w5iqqmvKMl6eeAhpP4XY23TaydrhaBaKjwxQ5YLpYsqpzcZh+3mQ1bFfKv4CQr+K07M/IwahlcB4BXm03exq1zRxXZVv33bSF+sIbo9qCbbl/oJK8eDR5F+Lq9N/hv/EXZpWJo0irEzTXIb/t98LOsimneeUi8R0FTdZ4ttOyuSPSKTBynx/Ap4L18D2MMz+AAAAAElFTkSuQmCC" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                HEPSIEMLAK
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                    width="114px" height="17px">
+                                    <image x="0px" y="0px" width="114px" height="17px"
+                                        xlink:href="data:img/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHIAAAARCAMAAAA2Ywi7AAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAACglBMVEX///+ckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXyckXz///+74eCtAAAA1HRSTlMAV+Pl5ufk8mL9szE8jZxrbP78+ffpg1BGdJdydcSkeXawb1WMm0c1UolqZYSmSEBEf97xlUs5WWagw2BogSo6mIo7K57bL5KHP0OGgmeuJM0jPeAck0wYAcBKLKwQ0VwCEskP+hntKQZCXT6UT14JNl8eaQthDZk0BBUbByHiAxcM0sHvGqix6gq0FLVU+yYO2J/HkPbZEb+p8El7885a7sgFRSDQCBPs9b6OHd943MIymq/WhehNysUlzygfsutObdPhehZwfruWvbrG3aHLzKrUWy+YR0EAAAABYktHRACIBR1IAAAAB3RJTUUH5wYOABge0B6mMwAAAzRJREFUOMu9lPlbTlEQx79630qJ1lekhTaplEoo4iVkV0g32twWyU6ipFQvipQiS7Ys2ZdEhTayE1nmDzL33ncpj6UfPM3z3Hvmzpwznzln5lwMM1P9VdTm5mrV4MRiMKKyxHArGmL5J9J6hM3IIUaOAmyHHmn3e4+VvfR2+MVq/5uZjhLD3mkgUjPaecxYl3Gubu4e490meHp5k4/vRL9J/gGBk4Gg8cFTQkJ5VtjU8GnTvW1nRETOnBXlNXuO1nzuvGjf+abYC0JsFgbFcGzNosULlyw1J1o2Y/mK4StHBDrE+sat8u6HXL0GisSvBRIEIHGd3rA+Sa8kpxDZ6PVUrTKmbZAHFwNRTFfWZFhkykpmFm0EslkTUmVXoBHptIlD5mxm25at8txtUcD2cL9kPXLHTg6xi3YDuXtS89i9l4PsW8mefJsCYL/+cC05g0J+DhQtBooz0wBnipYyk2Pm8k4OGpGh2SgpJbJVkCWuZbpDwGGiI4Uy0s+RyisgHD0GVBLNL5aRx6vKqwEtqYETNQqyloOeDDsVUnf6DHDW8RxQUM/I86UXmDhWZwfkXTQgLwGXOdMYBbmIqIH3x84rFTJSap8ACK7pyGbN+qqM9CS6BpQRXUdJo4KMMnRa4g2c5yEY+TWMdKfQm4AF6Xg3twzIUk7F0Yj0IbrNaVoNQPpCCFTyMCGDgDtE1UbkXQGbierqSSxBNXf0PWy/z8gJZMatUk5OjCw3INVcqgcPmx4pyGY2czGuJUYOS5OR1Y+ftHBxWnl529NnbUI/5Fmi50ZkezEXwWNjR3NWJxDeEgx0SLXsIot7QLeM1Bg7NkrqBEFqnxcKcoEwoGM5Fl5Sj9R60mdOc79dmpDkr1/0KkKvJJmQGqpjZLfpXr7O5wlv+JK0AXslQ1kcGwqUXaazs/Atz6uU7lJC2h+R9I7PHp3viVy4kXGMI+mRAlpl5C0T0r4m4kNk0cdEVWyldZG8ur6r9pNa7G3Mcjv5WdT69MjGhqNfmlr7xFBNr7iaqEZ8ZkmUcuXrbeO/QLUivksnKa3f4o9Ip1gqijrK+N7el0FWYmy7w2B+eP9f8KM7a0iloeons0qbh/6wD1AAAAAASUVORK5CYII=" />
+                                </svg>
+                            </div>
+                            <div class="title">
+                                ARABAM.COM
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="panel-item">
+                <div class="panel-title p10">
+                    <span>SOSYAL BAĞLANTILAR</span>
+                </div>
+                <div class="row">
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-facebook-f"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                FACEBOOK
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-instagram"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                INSTAGRAM
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="bi-twitter"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                TWITTER
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                LINKEDIN
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-youtube"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                YOUTUBE
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-snapchat-ghost"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                SNAPCHAT
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-weixin"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                WECHAT
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-tiktok"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                TIKTOK
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-skype"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                SKYPE
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-xs-4 mb2">
+                        <div class="icon-box">
+                            <div class="icon">
+                                <div class="icon-x">
+                                    <i class="fab fa-telegram-plane"></i>
+                                </div>
+                            </div>
+                            <div class="title">
+                                TELEGRAM
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="copyright">
+        COPYRIGHT © 2023 ALIUS CARD
+    </div>
+    <script src="assets/js/bootstrap.min.js"></script>
+    <script src="assets/js/jquery-3.6.0.min.js"></script>
+    <script src="assets/js/lity.min.js"></script>
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <script src="assets/js/wow.min.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
